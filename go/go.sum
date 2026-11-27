@@ -74,8 +74,8 @@ github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 h1:Jamvg5psRI
 github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
 github.com/rogpeppe/go-internal v1.14.1 h1:UQB4HGPB6osV0SQTLymcB4TgvyWu6ZyliaW0tI/otEQ=
 github.com/rogpeppe/go-internal v1.14.1/go.mod h1:MaRKkUm5W0goXpeCfT7UZI6fk/L7L7so1lCWt35ZSgc=
-github.com/saichler/l8ai v0.0.0-20261127232541-6fddf1e292e1 h1:2olA2D4L7G0XlzOl73cUt4y2gLtjuXDoL3yf3LiJyxg=
-github.com/saichler/l8ai v0.0.0-20261127232541-6fddf1e292e1/go.mod h1:d13IO1w2OGOSgSAc8dEBE/C95QZDwb6uuHKiqTAKlPY=
+github.com/saichler/l8ai v0.0.0-20261127233733-674f53814032 h1:E2Xx/S1qsZ5xNrdszJFxKryPu9dcx53C3A/BMn/R3Zc=
+github.com/saichler/l8ai v0.0.0-20261127233733-674f53814032/go.mod h1:d13IO1w2OGOSgSAc8dEBE/C95QZDwb6uuHKiqTAKlPY=
 github.com/saichler/l8bus v0.0.0-20261127031941-f0955770c6ed h1:yrsYGNVYnTQaFfSNLVRX+JoWhoRV47BCIVP1fVlVcZs=
 github.com/saichler/l8bus v0.0.0-20261127031941-f0955770c6ed/go.mod h1:ZK1m4Zqy9WhGVZXl5znHTr7+/r19rOytqwBqhH02Ui8=
 github.com/saichler/l8common v0.0.0-20261127232957-9a80ff2b0032 h1:QCN6wNWG2t2fmchEUqVAidtgyfKjsYSwN0mywpdwHP4=

@@ -49,7 +49,7 @@ require (
 	github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee // indirect
 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
-	github.com/saichler/l8ai v0.0.0-20261127232541-6fddf1e292e1 // indirect
+	github.com/saichler/l8ai v0.0.0-20261127233733-674f53814032 // indirect
 	github.com/saichler/l8common v0.0.0-20261127232957-9a80ff2b0032 // indirect
 	github.com/saichler/l8orm v0.0.0-20261119232002-2800820e4648 // indirect
 	github.com/saichler/l8ql v0.0.0-20261127153911-06a51460c037 // indirect
