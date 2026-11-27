@@ -11,7 +11,7 @@ require (
 	github.com/saichler/l8srlz v0.0.0-20261107231636-a9b4921c0ee0
 	github.com/saichler/l8test v0.0.0-20260412034023-fd4cffd34f89
 	github.com/saichler/l8types v0.0.0-20261125054145-7f1f929e233f
-	github.com/saichler/l8utils v0.0.0-20261127031941-9ba20955aa5a
+	github.com/saichler/l8utils v0.0.0-20261127151802-1e13fadc42f3
 	github.com/saichler/l8web v0.0.0-20261120204925-7dad0334c0fa
 	github.com/saichler/probler v0.0.0-20261126075608-56be1a29fe0e
 	golang.org/x/crypto v0.59.0
@@ -52,7 +52,7 @@ require (
 	github.com/saichler/l8ai v0.0.0-20261125054425-490bb68eceda // indirect
 	github.com/saichler/l8common v0.0.0-20261118162801-0af5af311317 // indirect
 	github.com/saichler/l8orm v0.0.0-20261119232002-2800820e4648 // indirect
-	github.com/saichler/l8ql v0.0.0-20261118211423-64a3ad0eaccf // indirect
+	github.com/saichler/l8ql v0.0.0-20261127153911-06a51460c037 // indirect
 	github.com/saichler/l8reflect v0.0.0-20260926132352-647e2d1c16a7 // indirect
 	github.com/saichler/l8services v0.0.0-20261127032826-6ecf1a6be490 // indirect
 	github.com/spf13/pflag v1.0.10 // indirect
