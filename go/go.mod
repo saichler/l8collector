@@ -11,7 +11,7 @@ require (
 	github.com/saichler/l8srlz v0.0.0-20261107231636-a9b4921c0ee0
 	github.com/saichler/l8test v0.0.0-20260412034023-fd4cffd34f89
 	github.com/saichler/l8types v0.0.0-20261125054145-7f1f929e233f
-	github.com/saichler/l8utils v0.0.0-20261127151802-1e13fadc42f3
+	github.com/saichler/l8utils v0.0.0-20261129195105-946ce3488c5a
 	github.com/saichler/l8web v0.0.0-20261120204925-7dad0334c0fa
 	github.com/saichler/probler v0.0.0-20261129185910-952bd3c91e31
 	golang.org/x/crypto v0.59.0
