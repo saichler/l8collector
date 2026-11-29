@@ -49,9 +49,9 @@ require (
 	github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee // indirect
 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
-	github.com/saichler/l8ai v0.0.0-20261128201718-3a6a448a7608 // indirect
-	github.com/saichler/l8common v0.0.0-20261127232957-9a80ff2b0032 // indirect
-	github.com/saichler/l8orm v0.0.0-20261119232002-2800820e4648 // indirect
+	github.com/saichler/l8ai v0.0.0-20261129155821-e2ed2f02c56a // indirect
+	github.com/saichler/l8common v0.0.0-20261129002409-d1cb8d2b3e37 // indirect
+	github.com/saichler/l8orm v0.0.0-20261129152809-07ca2e4a282c // indirect
 	github.com/saichler/l8ql v0.0.0-20261127153911-06a51460c037 // indirect
 	github.com/saichler/l8reflect v0.0.0-20260926132352-647e2d1c16a7 // indirect
 	github.com/saichler/l8services v0.0.0-20261127032826-6ecf1a6be490 // indirect
