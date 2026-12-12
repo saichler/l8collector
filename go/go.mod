@@ -10,19 +10,11 @@ require (
 	github.com/saichler/l8pollaris v0.0.0-20261118162927-5e0bad7be52b
 	github.com/saichler/l8srlz v0.0.0-20261107231636-a9b4921c0ee0
 	github.com/saichler/l8test v0.0.0-20261201043628-9b7498083929
-<<<<<<< HEAD
-	github.com/saichler/l8types v0.0.0-20261204224440-e761e3731ebb
-	github.com/saichler/l8utils v0.0.0-20261205163920-7583a9e3fb43
-	github.com/saichler/l8web v0.0.0-20261120204925-7dad0334c0fa
-	github.com/saichler/probler v0.0.0-20261205164755-42c22ddc2dcf
-	golang.org/x/crypto v0.60.0
-=======
 	github.com/saichler/l8types v0.0.0-20261212042842-6aa9f568cac2
 	github.com/saichler/l8utils v0.0.0-20261205163920-7583a9e3fb43
 	github.com/saichler/l8web v0.0.0-20261210144859-875c1698ffc2
 	github.com/saichler/probler v0.0.0-20261211171252-e44be2c3219d
 	golang.org/x/crypto v0.61.0
->>>>>>> e504be5 (Update go mod)
 	google.golang.org/protobuf v1.36.12
 	k8s.io/api v0.37.4
 	k8s.io/apimachinery v0.37.4
@@ -57,11 +49,7 @@ require (
 	github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee // indirect
 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
-<<<<<<< HEAD
-	github.com/saichler/l8orm v0.0.0-20261204224448-9e28142b9fea // indirect
-=======
 	github.com/saichler/l8orm v0.0.0-20261208005335-90421f3b1964 // indirect
->>>>>>> e504be5 (Update go mod)
 	github.com/saichler/l8ql v0.0.0-20261127153911-06a51460c037 // indirect
 	github.com/saichler/l8reflect v0.0.0-20261204224730-4d2154f37e67 // indirect
 	github.com/saichler/l8services v0.0.0-20261204183859-666830f3222d // indirect
@@ -69,11 +57,7 @@ require (
 	github.com/x448/float16 v0.8.4 // indirect
 	go.yaml.in/yaml/v2 v2.4.4 // indirect
 	go.yaml.in/yaml/v3 v3.0.4 // indirect
-<<<<<<< HEAD
-	golang.org/x/net v0.63.0 // indirect
-=======
 	golang.org/x/net v0.64.0 // indirect
->>>>>>> e504be5 (Update go mod)
 	golang.org/x/oauth2 v0.36.0 // indirect
 	golang.org/x/sys v0.51.0 // indirect
 	golang.org/x/term v0.49.0 // indirect
