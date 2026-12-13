@@ -5,15 +5,15 @@ go 1.26.1
 require (
 	github.com/cdevr/WapSNMP v0.1.0
 	github.com/google/uuid v1.6.0
-	github.com/saichler/l8bus v0.0.0-20261212175001-95b42667093a
+	github.com/saichler/l8bus v0.0.0-20261213184717-2eaffbdc44a1
 	github.com/saichler/l8parser v0.0.0-20261204185915-592923377013
 	github.com/saichler/l8pollaris v0.0.0-20261118162927-5e0bad7be52b
 	github.com/saichler/l8srlz v0.0.0-20261107231636-a9b4921c0ee0
 	github.com/saichler/l8test v0.0.0-20261201043628-9b7498083929
-	github.com/saichler/l8types v0.0.0-20261212042842-6aa9f568cac2
+	github.com/saichler/l8types v0.0.0-20261213190130-70bdae9ff019
 	github.com/saichler/l8utils v0.0.0-20261205163920-7583a9e3fb43
 	github.com/saichler/l8web v0.0.0-20261210144859-875c1698ffc2
-	github.com/saichler/probler v0.0.0-20261211171252-e44be2c3219d
+	github.com/saichler/probler v0.0.0-20261212225536-7e26fe9d36fc
 	golang.org/x/crypto v0.61.0
 	google.golang.org/protobuf v1.36.12
 	k8s.io/api v0.37.4
