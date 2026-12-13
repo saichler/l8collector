@@ -11,9 +11,9 @@ require (
 	github.com/saichler/l8srlz v0.0.0-20261107231636-a9b4921c0ee0
 	github.com/saichler/l8test v0.0.0-20261201043628-9b7498083929
 	github.com/saichler/l8types v0.0.0-20261213190130-70bdae9ff019
-	github.com/saichler/l8utils v0.0.0-20261205163920-7583a9e3fb43
-	github.com/saichler/l8web v0.0.0-20261210144859-875c1698ffc2
-	github.com/saichler/probler v0.0.0-20261212225536-7e26fe9d36fc
+	github.com/saichler/l8utils v0.0.0-20261213232130-2a9ff84aafd4
+	github.com/saichler/l8web v0.0.0-20261213232121-7f6b9e053064
+	github.com/saichler/probler v0.0.0-20261213232124-099fd3c1ef53
 	golang.org/x/crypto v0.61.0
 	google.golang.org/protobuf v1.36.12
 	k8s.io/api v0.37.4
