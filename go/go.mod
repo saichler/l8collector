@@ -6,9 +6,9 @@ require (
 	github.com/cdevr/WapSNMP v0.1.0
 	github.com/google/uuid v1.6.0
 	github.com/saichler/l8bus v0.0.0-20261213184717-2eaffbdc44a1
-	github.com/saichler/l8parser v0.0.0-20261204185915-592923377013
+	github.com/saichler/l8parser v0.0.0-20261224180614-e6cd341a4d79
 	github.com/saichler/l8pollaris v0.0.0-20261118162927-5e0bad7be52b
-	github.com/saichler/l8srlz v0.0.0-20261107231636-a9b4921c0ee0
+	github.com/saichler/l8srlz v0.0.0-20261224180614-0c0f7478226f
 	github.com/saichler/l8test v0.0.0-20261201043628-9b7498083929
 	github.com/saichler/l8types v0.0.0-20261217232031-a92dddc4d157
 	github.com/saichler/l8utils v0.0.0-20261215002308-2cec34c476cd
