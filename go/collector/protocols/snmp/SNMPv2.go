@@ -25,6 +25,7 @@ import (
 	"time"
 
 	wapsnmp "github.com/cdevr/WapSNMP"
+	"github.com/saichler/l8collector/go/collector/protocols"
 	"github.com/saichler/l8pollaris/go/pollaris"
 	"github.com/saichler/l8pollaris/go/types/l8tpollaris"
 	"github.com/saichler/l8srlz/go/serialize/object"
@@ -286,7 +287,6 @@ func (this *SNMPv2Collector) get(job *l8tpollaris.CJob, poll *l8tpollaris.L8Poll
 		job.ErrorCount++
 		return
 	}
-	job.ErrorCount = 0
 
 	m := &l8tpollaris.CMap{}
 	m.Data = make(map[string][]byte)
@@ -301,14 +301,12 @@ func (this *SNMPv2Collector) get(job *l8tpollaris.CJob, poll *l8tpollaris.L8Poll
 	normalizedOID := normalizeOID(pdu.Name)
 	m.Data[normalizedOID] = enc.Data()
 
-	encMap := object.NewEncode()
-	err = encMap.Add(m)
+	err = protocols.SetResult(job, m)
 	if err != nil {
 		if this.resources != nil && this.resources.Logger() != nil {
 			this.resources.Logger().Error("Object Map Error: ", err)
 		}
 	}
-	job.Result = encMap.Data()
 }
 
 // snmpGet performs a single SNMP GET using WapSNMP's Get operation.
@@ -459,8 +457,6 @@ func (this *SNMPv2Collector) walk(job *l8tpollaris.CJob, poll *l8tpollaris.L8Pol
 		job.Result = nil
 		job.ErrorCount++
 		return nil
-	} else {
-		job.ErrorCount = 0
 	}
 
 	m := &l8tpollaris.CMap{}
@@ -477,14 +473,12 @@ func (this *SNMPv2Collector) walk(job *l8tpollaris.CJob, poll *l8tpollaris.L8Pol
 		m.Data[normalizedOID] = enc.Data()
 	}
 	if encodeMap {
-		enc := object.NewEncode()
-		err := enc.Add(m)
+		err := protocols.SetResult(job, m)
 		if err != nil {
 			if this.resources != nil && this.resources.Logger() != nil {
 				this.resources.Logger().Error("Object Table Error: ", err)
 			}
 		}
-		job.Result = enc.Data()
 	}
 	return m
 }

@@ -31,6 +31,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/saichler/l8collector/go/collector/protocols"
 	"github.com/saichler/l8pollaris/go/pollaris"
 	"github.com/saichler/l8pollaris/go/types/l8tpollaris"
 	"github.com/saichler/l8srlz/go/serialize/object"
@@ -338,18 +339,18 @@ func (this *RestCollector) Exec(job *l8tpollaris.CJob) {
 		return
 	}
 
-	job.ErrorCount = 0
-
 	// Wrap JSON in a CMap so the parser can deserialize it
 	cmap := &l8tpollaris.CMap{}
 	cmap.Data = make(map[string][]byte)
 	enc := object.NewEncode()
-	enc.Add(string(jsonBytes))
+	if err = enc.Add(string(jsonBytes)); err != nil {
+		job.ErrorCount++
+		job.Error = err.Error()
+		return
+	}
 	cmap.Data["json"] = enc.Data()
 
-	encMap := object.NewEncode()
-	encMap.Add(cmap)
-	job.Result = encMap.Data()
+	protocols.SetResult(job, cmap)
 }
 
 // Disconnect releases all resources.

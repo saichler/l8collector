@@ -20,7 +20,25 @@ package protocols
 
 import (
 	"github.com/saichler/l8pollaris/go/types/l8tpollaris"
+	"github.com/saichler/l8srlz/go/serialize/object"
 )
+
+// SetResult encodes value into the job's Result. If the encoding fails, the job
+// is marked as failed and carries no Result, so a partly encoded value is never
+// sent to the parser.
+func SetResult(job *l8tpollaris.CJob, value interface{}) error {
+	enc := object.NewEncode()
+	err := enc.Add(value)
+	if err != nil {
+		job.Result = nil
+		job.Error = "Failed to encode job result: " + err.Error()
+		job.ErrorCount++
+		return err
+	}
+	job.Result = enc.Data()
+	job.ErrorCount = 0
+	return nil
+}
 
 // SetValue sets a value in a CTable at the specified row and column position.
 // This function handles lazy initialization of the table's row map and individual

@@ -24,7 +24,6 @@ import (
 	wapsnmp "github.com/cdevr/WapSNMP"
 	"github.com/saichler/l8collector/go/collector/protocols"
 	"github.com/saichler/l8pollaris/go/types/l8tpollaris"
-	"github.com/saichler/l8srlz/go/serialize/object"
 )
 
 // snmpWalk performs the actual SNMP walk using WapSNMP's GetNext operations.
@@ -138,15 +137,12 @@ func (this *SNMPv2Collector) table(job *l8tpollaris.CJob, poll *l8tpollaris.L8Po
 		protocols.SetValue(rowIndex, int32(colInt), colIndex, m.Data[key], tbl)
 	}
 
-	enc := object.NewEncode()
-	err := enc.Add(tbl)
+	err := protocols.SetResult(job, tbl)
 	if err != nil {
 		if this.resources != nil && this.resources.Logger() != nil {
 			this.resources.Logger().Error("Object Table Error: ", err)
 		}
-		return
 	}
-	job.Result = enc.Data()
 }
 
 // reconnectSession closes the current SNMP session, waits 1 second for the
