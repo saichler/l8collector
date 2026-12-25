@@ -51,7 +51,8 @@ type HostCollector struct {
 	hostId           string                 // Unique identifier for this host
 	collectors       *maps.SyncMap          // Protocol -> ProtocolCollector map
 	jobsQueue        *JobsQueue             // Queue of scheduled collection jobs
-	running          bool                   // Flag indicating if collection is active
+	stopCh           chan struct{}          // Closed when the collection has to stop
+	polled           bool                   // True once a poll of the device succeeded
 	currentBootStage int                    // Current boot stage index (0-4)
 	bootStages       []*BootState           // Boot state tracking for each stage
 	pollarisName     string                 // Identified device pollaris profile name
@@ -76,7 +77,7 @@ func newHostCollector(target *l8tpollaris.L8PTarget, hostId string, service *Col
 	hc.collectors = maps.NewSyncMap()
 	hc.service = service
 	hc.jobsQueue = NewJobsQueue(target, hostId, service)
-	hc.running = true
+	hc.stopCh = make(chan struct{})
 	hc.bootStages = make([]*BootState, 5)
 	return hc
 }
@@ -102,23 +103,57 @@ func (this *HostCollector) update() error {
 	return nil
 }
 
-func (this *HostCollector) stop() {
-	this.sendDeviceDown()
-	this.running = false
+// stop tells the collection goroutine to end, and does not wait for it: a poll
+// may be in progress. The goroutine closes the connections itself (see close),
+// so nothing is taken away from under a running poll. It is called once.
+func (this *HostCollector) stop(reason string) {
+	close(this.stopCh)
+	logEvent("STOP", "target=%s host=%s reason=%s", this.target.TargetId, this.hostId, reason)
+	if reason == stopDown {
+		this.sendDeviceDown()
+	}
+}
+
+// stopped returns true once stop was called.
+func (this *HostCollector) stopped() bool {
+	select {
+	case <-this.stopCh:
+		return true
+	default:
+		return false
+	}
+}
+
+// close releases the resources of the collection. Only the collection goroutine
+// calls it, when it ends.
+func (this *HostCollector) close() {
 	if this.admissionCh != nil {
 		k8sclient.UnsubscribeAdmissionEvents(this.admissionCh)
-		this.admissionCh = nil
 	}
 	this.collectors.Iterate(func(k, v interface{}) {
-		c := v.(common.ProtocolCollector)
-		c.Disconnect()
+		v.(common.ProtocolCollector).Disconnect()
 	})
-	this.collectors = nil
 	this.jobsQueue.Shutdown()
-	this.jobsQueue = nil
-	this.bootStages = nil
-	this.target = nil
-	this.service = nil
+}
+
+// wait blocks until the next job is due, a K8s admission event arrives or the
+// collection has to stop.
+func (this *HostCollector) wait(seconds int64) {
+	timer := time.NewTimer(time.Second * time.Duration(seconds))
+	defer timer.Stop()
+	select {
+	case <-timer.C:
+	case <-this.stopCh:
+	case _, ok := <-this.admissionCh:
+		if !ok {
+			// The shared K8s runtime was disconnected and closed the channel. A
+			// closed channel is always ready, so stop listening to it.
+			this.admissionCh = nil
+			return
+		}
+		this.service.vnic.Resources().Logger().Debug("Woken by admission event, expediting jobs")
+		this.jobsQueue.Expedite()
+	}
 }
 
 func (this *HostCollector) sendDeviceDown() {
@@ -141,9 +176,13 @@ func (this *HostCollector) sendDeviceDown() {
 // starts the collection goroutine which processes jobs from the queue.
 //
 // Returns:
-//   - Always returns nil (errors are logged but don't prevent startup)
+//   - An error if the target has no such host. Protocol errors are logged but
+//     don't prevent startup.
 func (this *HostCollector) start() error {
 	host := this.target.Hosts[this.hostId]
+	if host == nil {
+		return errors.New(strings.New("target ", this.target.TargetId, " has no host with the key ", this.hostId).String())
+	}
 	for _, config := range host.Configs {
 		col, err := newProtocolCollector(config, this.service.vnic.Resources())
 		if err != nil {
@@ -163,13 +202,14 @@ func (this *HostCollector) start() error {
 		}
 	}
 
+	logEvent("START", "target=%s host=%s", this.target.TargetId, this.hostId)
 	go this.collect()
 
 	return nil
 }
 
 func (this *HostCollector) collect() {
-	// Capture references before they may be cleared by stop()
+	defer this.close()
 	resources := this.service.vnic.Resources()
 	targetId := this.target.TargetId
 	hostId := this.hostId
@@ -177,7 +217,7 @@ func (this *HostCollector) collect() {
 	pc := pollaris.Pollaris(resources)
 	var job *l8tpollaris.CJob
 	var waitTime int64
-	for this.running {
+	for !this.stopped() {
 
 		job, waitTime = this.jobsQueue.Pop()
 		if job != nil {
@@ -222,7 +262,8 @@ func (this *HostCollector) collect() {
 
 			c.(common.ProtocolCollector).Exec(job)
 			MarkEnded(job)
-			if this.running {
+			if !this.stopped() {
+				this.logPolled(job)
 				this.jobComplete(job)
 				if this.currentBootStage < len(this.bootStages) {
 					this.bootStages[this.currentBootStage].jobComplete(job)
@@ -242,16 +283,7 @@ func (this *HostCollector) collect() {
 			}
 		} else {
 			resources.Logger().Debug("No more jobs, next job in ", waitTime, " seconds.")
-			if this.admissionCh != nil {
-				select {
-				case <-time.After(time.Second * time.Duration(waitTime)):
-				case <-this.admissionCh:
-					resources.Logger().Debug("Woken by admission event, expediting jobs")
-					this.jobsQueue.Expedite()
-				}
-			} else {
-				time.Sleep(time.Second * time.Duration(waitTime))
-			}
+			this.wait(waitTime)
 		}
 	}
 	resources.Logger().Debug("Host collection for device ", targetId, " host ", hostId, " has ended.")
@@ -297,8 +329,16 @@ func newProtocolCollector(config *l8tpollaris.L8PHostProtocol, resource ifs.IRes
 	return protocolCollector, err
 }
 
+// logPolled prints one line for the first successful poll of the device.
+func (this *HostCollector) logPolled(job *l8tpollaris.CJob) {
+	if !this.polled && job.Error == "" {
+		this.polled = true
+		logEvent("POLLED", "target=%s host=%s job=%s", this.target.TargetId, this.hostId, job.JobName)
+	}
+}
+
 func (this *HostCollector) jobComplete(job *l8tpollaris.CJob) {
-	if this.service == nil {
+	if this.stopped() {
 		return
 	}
 	if job.Error != "" {

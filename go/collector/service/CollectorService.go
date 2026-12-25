@@ -22,6 +22,7 @@ package service
 import (
 	"fmt"
 	"os"
+	"sync"
 
 	"github.com/saichler/l8collector/go/collector/protocols/k8sclient"
 	"github.com/saichler/l8pollaris/go/pollaris/targets"
@@ -30,7 +31,6 @@ import (
 	"github.com/saichler/l8types/go/ifs"
 	"github.com/saichler/l8utils/go/utils/aggregator"
 	"github.com/saichler/l8utils/go/utils/maps"
-	"github.com/saichler/l8utils/go/utils/strings"
 	"google.golang.org/protobuf/proto"
 )
 
@@ -44,10 +44,15 @@ import (
 //   - Host collector creation and management
 //   - Protocol type registration
 //
-// CollectorService receives L8PTarget messages via the Post method to
-// start or stop polling for specific devices.
+// The Targets service sends each collector one aggregated L8PTargetList with all
+// its Up targets, periodically. See TargetAssignment.go for how it is handled.
+//   - POST L8PTargetList: start the targets that are not running
+//   - POST L8PTarget: start or stop one target, per its state
+//   - DELETE L8PTargetList: release the named targets
+//   - GET: report the targets that are running
 type CollectorService struct {
 	hostCollectors *maps.SyncMap // Map of hostId -> HostCollector
+	mtx            sync.Mutex    // One start, stop, release or report at a time
 	vnic           ifs.IVNic     // Virtual network interface for messaging
 	agg            *aggregator.Aggregator
 }
@@ -72,6 +77,7 @@ func Activate(linksID string, vnic ifs.IVNic) {
 //
 // Registered types:
 //   - L8PTarget: Device target configuration
+//   - L8PTargetList: Aggregated targets
 //   - CMap: Map-based collection results
 //   - CTable: Table-based collection results
 //   - CJob: Collection job structure
@@ -83,6 +89,7 @@ func (this *CollectorService) Activate(sla *ifs.ServiceLevelAgreement, vnic ifs.
 	this.vnic = vnic
 	this.agg = aggregator.NewAggregator(vnic, 5, 0, 30)
 	vnic.Resources().Registry().Register(&l8tpollaris.L8PTarget{})
+	vnic.Resources().Registry().Register(&l8tpollaris.L8PTargetList{})
 	vnic.Resources().Registry().Register(&l8tpollaris.CMap{})
 	vnic.Resources().Registry().Register(&l8tpollaris.CTable{})
 	vnic.Resources().Registry().Register(&l8tpollaris.CJob{})
@@ -126,70 +133,6 @@ func (this *CollectorService) handleK8sDelete(gvrText, namespace, name string) {
 	this.agg.AddElement(job, ifs.Proximity, "", pService, pArea, ifs.DELETE)
 }
 
-// startPolling initiates data collection for all hosts in a device target.
-// It creates or retrieves a HostCollector for each host and starts the
-// collection process.
-//
-// Parameters:
-//   - device: The L8PTarget containing host configurations
-//
-// Returns:
-//   - error if any host collector fails to start
-func (this *CollectorService) startPolling(device *l8tpollaris.L8PTarget) error {
-	for _, host := range device.Hosts {
-		hostCol, _ := this.hostCollector(host.HostId, device)
-		err := hostCol.start()
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// stopPolling stops data collection for all hosts in a device target.
-// It stops each HostCollector and removes it from the collectors map.
-//
-// Parameters:
-//   - device: The L8PTarget containing host configurations to stop
-func (this *CollectorService) stopPolling(device *l8tpollaris.L8PTarget) {
-	for _, host := range device.Hosts {
-		key := hostCollectorKey(device.TargetId, host.HostId)
-		h, ok := this.hostCollectors.Get(key)
-		if ok {
-			h.(*HostCollector).stop()
-			this.hostCollectors.Delete(key)
-		}
-	}
-}
-
-// hostCollector retrieves or creates a HostCollector for the specified host.
-// If a collector already exists, it returns the existing one. Otherwise,
-// it creates a new HostCollector and stores it in the map.
-//
-// Parameters:
-//   - hostId: The unique identifier for the host
-//   - target: The L8PTarget containing the host configuration
-//
-// Returns:
-//   - The HostCollector for the specified host
-//   - bool indicating if the collector already existed
-func (this *CollectorService) hostCollector(hostId string, target *l8tpollaris.L8PTarget) (*HostCollector, bool) {
-	key := hostCollectorKey(target.TargetId, hostId)
-	h, ok := this.hostCollectors.Get(key)
-	if ok {
-		return h.(*HostCollector), ok
-	}
-	hc := newHostCollector(target, hostId, this)
-	this.hostCollectors.Put(key, hc)
-	return hc, ok
-}
-
-// hostCollectorKey generates a unique key for storing HostCollectors in the map.
-// The key is a concatenation of the device ID and host ID.
-func hostCollectorKey(deviceId, hostId string) string {
-	return strings.New(deviceId, hostId).String()
-}
-
 // DeActivate is called when the service is being shut down.
 // It releases the virtual network interface reference.
 //
@@ -200,31 +143,32 @@ func (this *CollectorService) DeActivate() error {
 	return nil
 }
 
-// Post handles incoming L8PTarget messages to start or stop device polling.
-// When a device state changes to Up, polling is started. When it changes
-// to Down, polling is stopped and resources are released.
+// Post handles an aggregated L8PTargetList, or a single L8PTarget. Starting is
+// idempotent in both: a target that is already running is not started again.
 //
 // Parameters:
-//   - pb: IElements containing the L8PTarget message
+//   - pb: IElements containing the L8PTargetList or L8PTarget message
 //   - vnic: The virtual network interface
 //
 // Returns:
-//   - Empty L8PTarget response
+//   - An empty response of the same type
 func (this *CollectorService) Post(pb ifs.IElements, vnic ifs.IVNic) ifs.IElements {
-	device := pb.Element().(*l8tpollaris.L8PTarget)
-	switch device.State {
-	case l8tpollaris.L8PTargetState_Up:
-		vnic.Resources().Logger().Info("Collector Service: Start polling device ", device.TargetId)
-		err := this.startPolling(device)
-		if err != nil {
-			vnic.Resources().Logger().Error("Collector Service: Error starting polling device ", device.TargetId)
-			vnic.Resources().Logger().Error(err.Error())
+	switch message := pb.Element().(type) {
+	case *l8tpollaris.L8PTargetList:
+		this.startTargets(message)
+		return object.New(nil, &l8tpollaris.L8PTargetList{})
+	case *l8tpollaris.L8PTarget:
+		switch message.State {
+		case l8tpollaris.L8PTargetState_Up:
+			vnic.Resources().Logger().Info("Collector Service: Start polling device ", message.TargetId)
+			this.startTarget(message)
+		case l8tpollaris.L8PTargetState_Down:
+			vnic.Resources().Logger().Info("Collector Service: Stop polling device ", message.TargetId)
+			this.stopTarget(message)
 		}
-	case l8tpollaris.L8PTargetState_Down:
-		vnic.Resources().Logger().Info("Collector Service: Stop polling device ", device.TargetId)
-		this.stopPolling(device)
+		return object.New(nil, &l8tpollaris.L8PTarget{})
 	}
-	return object.New(nil, &l8tpollaris.L8PTarget{})
+	return object.NewError(fmt.Sprintf("Collector Service: cannot post a %T", pb.Element()))
 }
 
 // Put is not implemented for CollectorService.
@@ -237,14 +181,21 @@ func (this *CollectorService) Patch(pb ifs.IElements, vnic ifs.IVNic) ifs.IEleme
 	return nil
 }
 
-// Delete is not implemented for CollectorService.
+// Delete releases the targets named in an L8PTargetList: it stops polling them
+// without reporting the devices as down. When it returns, no new poll starts; a
+// poll that is already in progress may still end, and its result is dropped.
 func (this *CollectorService) Delete(pb ifs.IElements, vnic ifs.IVNic) ifs.IElements {
-	return nil
+	list, ok := pb.Element().(*l8tpollaris.L8PTargetList)
+	if !ok {
+		return object.NewError(fmt.Sprintf("Collector Service: cannot release a %T", pb.Element()))
+	}
+	this.releaseTargets(list)
+	return object.New(nil, &l8tpollaris.L8PTargetList{})
 }
 
-// Get is not implemented for CollectorService.
+// Get returns an L8PTargetList with the IDs of the targets that are running.
 func (this *CollectorService) Get(pb ifs.IElements, vnic ifs.IVNic) ifs.IElements {
-	return nil
+	return object.New(nil, this.runningTargets())
 }
 
 // GetCopy is not implemented for CollectorService.
