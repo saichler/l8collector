@@ -5,15 +5,15 @@ go 1.27.3
 require (
 	github.com/cdevr/WapSNMP v0.1.0
 	github.com/google/uuid v1.6.0
-	github.com/saichler/l8bus v0.0.0-20261213184717-2eaffbdc44a1
+	github.com/saichler/l8bus v0.0.0-20261226142330-a13be7b96f61
 	github.com/saichler/l8parser v0.0.0-20261224180614-e6cd341a4d79
-	github.com/saichler/l8pollaris v0.0.0-20261118162927-5e0bad7be52b
+	github.com/saichler/l8pollaris v0.0.0-20261225195247-e65c2b90526e
 	github.com/saichler/l8srlz v0.0.0-20261224180614-0c0f7478226f
 	github.com/saichler/l8test v0.0.0-20261201043628-9b7498083929
-	github.com/saichler/l8types v0.0.0-20261217232031-a92dddc4d157
+	github.com/saichler/l8types v0.0.0-20261226142327-5d701bf03093
 	github.com/saichler/l8utils v0.0.0-20261215002308-2cec34c476cd
 	github.com/saichler/l8web v0.0.0-20261217232648-3d84fbcfd775
-	github.com/saichler/probler v0.0.0-20261219145115-0372d84b0e75
+	github.com/saichler/probler v0.0.0-20261226165328-878e166a5246
 	golang.org/x/crypto v0.62.0
 	google.golang.org/protobuf v1.36.12
 	k8s.io/api v0.38.0
@@ -40,7 +40,7 @@ require (
 	github.com/saichler/l8orm v0.0.0-20261218021704-41cf7db85bca // indirect
 	github.com/saichler/l8ql v0.0.0-20261127153911-06a51460c037 // indirect
 	github.com/saichler/l8reflect v0.0.0-20261217232120-7102e20557ca // indirect
-	github.com/saichler/l8services v0.0.0-20261218015318-53dbeaba9f33 // indirect
+	github.com/saichler/l8services v0.0.0-20261226142328-71917464fd7a // indirect
 	github.com/spf13/pflag v1.0.10 // indirect
 	github.com/x448/float16 v0.8.4 // indirect
 	go.yaml.in/yaml/v2 v2.4.4 // indirect
