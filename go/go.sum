@@ -42,13 +42,8 @@ github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 h1:Jamvg5psRI
 github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
 github.com/saichler/l8bus v0.0.0-20261231132052-f0e307623964 h1:NTu/SKaRCy+6tkLmwGmlvifiQReoSbpbolno1n3ov2s=
 github.com/saichler/l8bus v0.0.0-20261231132052-f0e307623964/go.mod h1:ZK1m4Zqy9WhGVZXl5znHTr7+/r19rOytqwBqhH02Ui8=
-<<<<<<< HEAD
-github.com/saichler/l8orm v0.0.0-20261218021704-41cf7db85bca h1:cl6HBhtjrsmI/VmMZn1ZECSie6hKub4DauCMn91QJ+4=
-github.com/saichler/l8orm v0.0.0-20261218021704-41cf7db85bca/go.mod h1:FYnievTs9ZZ3WE8pjDC1y2Mu+SnNJa7rPY5q1LJbn+A=
-=======
 github.com/saichler/l8orm v0.0.0-20261231222917-4e0cd4f77176 h1:X48LzOIOf/hHTYQsdWDp4iFAGe96lxPZPF25pm0XJuI=
 github.com/saichler/l8orm v0.0.0-20261231222917-4e0cd4f77176/go.mod h1:FYnievTs9ZZ3WE8pjDC1y2Mu+SnNJa7rPY5q1LJbn+A=
->>>>>>> 0379469 (Update go mod)
 github.com/saichler/l8parser v0.0.0-20261224180614-e6cd341a4d79 h1:Y5DNH5xT+0uPPgeVx/E5Phs359Hhk8DtP/qOejJC6GQ=
 github.com/saichler/l8parser v0.0.0-20261224180614-e6cd341a4d79/go.mod h1:PRw7kEhr7ciL/ERg0SqG80SWd1k1NRZoRY7bTKiibxc=
 github.com/saichler/l8pollaris v0.0.0-20261231222919-1a9798713d75 h1:ywWNQw8zv7UryhdOjBhy4xwkVwAbU7McfVpQ1OZ/3fs=
@@ -69,13 +64,8 @@ github.com/saichler/l8utils v0.0.0-20261215002308-2cec34c476cd h1:szyS4EzSthZQsx
 github.com/saichler/l8utils v0.0.0-20261215002308-2cec34c476cd/go.mod h1:nKdvYAEGLyHfxPg09oR6OfkJ0SniSbPb+Zi6wr/D5LU=
 github.com/saichler/l8web v0.0.0-20261217232648-3d84fbcfd775 h1:Wh9aZZZcjFiIcukMa7ZY9aIUGMgaqM1JnS/LyPLCey8=
 github.com/saichler/l8web v0.0.0-20261217232648-3d84fbcfd775/go.mod h1:r2j6dgKs41L+dwaSh3hQ9OJN0RnQP0C8NWxAbAn+c8c=
-<<<<<<< HEAD
-github.com/saichler/probler v0.0.0-20261230231438-3cda21963a10 h1:fV8/SraUTW+aD4kQYOLrDUv0Mn34xP8JCo12p2yImQQ=
-github.com/saichler/probler v0.0.0-20261230231438-3cda21963a10/go.mod h1:3SmozVci2+FIzlQkm7PuXcUxfG8Qjc+Nml1/0AJPQrc=
-=======
 github.com/saichler/probler v0.0.0-20261231202856-a9a5dbd80ee5 h1:XShuq2aryLo/rxpNsVrWsiBkm1CkNZawoslpu7q9xSM=
 github.com/saichler/probler v0.0.0-20261231202856-a9a5dbd80ee5/go.mod h1:3SmozVci2+FIzlQkm7PuXcUxfG8Qjc+Nml1/0AJPQrc=
->>>>>>> 0379469 (Update go mod)
 github.com/spf13/pflag v1.0.10 h1:4EBh2KAYBwaONj6b2Ye1GiHfwjqyROoF4RwYO+vPwFk=
 github.com/spf13/pflag v1.0.10/go.mod h1:McXfInJRrz4CZXVZOBLb0bTZqETkiAhM9Iw0y3An2Bg=
 github.com/stretchr/objx v0.5.3 h1:jmXUvGomnU1o3W/V5h2VEradbpJDwGrzugQQvL0POH4=

@@ -1,6 +1,6 @@
 module github.com/saichler/l8collector/go
 
-go 1.27.0
+go 1.27.3
 
 require (
 	github.com/cdevr/WapSNMP v0.1.0
@@ -13,11 +13,7 @@ require (
 	github.com/saichler/l8types v0.0.0-20261230174636-15b81360df32
 	github.com/saichler/l8utils v0.0.0-20261215002308-2cec34c476cd
 	github.com/saichler/l8web v0.0.0-20261217232648-3d84fbcfd775
-<<<<<<< HEAD
-	github.com/saichler/probler v0.0.0-20261230231438-3cda21963a10
-=======
 	github.com/saichler/probler v0.0.0-20261231202856-a9a5dbd80ee5
->>>>>>> 0379469 (Update go mod)
 	golang.org/x/crypto v0.62.0
 	google.golang.org/protobuf v1.36.12
 	k8s.io/api v0.38.0
