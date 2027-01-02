@@ -5,7 +5,7 @@ go 1.27.3
 require (
 	github.com/cdevr/WapSNMP v0.1.0
 	github.com/google/uuid v1.6.0
-	github.com/saichler/l8bus v0.0.0-20261231132052-f0e307623964
+	github.com/saichler/l8bus v0.0.0-20270102013513-2bce8c70c9a4
 	github.com/saichler/l8parser v0.0.0-20261224180614-e6cd341a4d79
 	github.com/saichler/l8pollaris v0.0.0-20261231222919-1a9798713d75
 	github.com/saichler/l8srlz v0.0.0-20261224180614-0c0f7478226f
@@ -38,9 +38,9 @@ require (
 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
 	github.com/saichler/l8orm v0.0.0-20261231222917-4e0cd4f77176 // indirect
-	github.com/saichler/l8ql v0.0.0-20261127153911-06a51460c037 // indirect
+	github.com/saichler/l8ql v0.0.0-20270102011753-96ff83d108da // indirect
 	github.com/saichler/l8reflect v0.0.0-20261217232120-7102e20557ca // indirect
-	github.com/saichler/l8services v0.0.0-20261230180721-88acd57ac2be // indirect
+	github.com/saichler/l8services v0.0.0-20270102013514-de8d0cf792be // indirect
 	github.com/spf13/pflag v1.0.10 // indirect
 	github.com/x448/float16 v0.8.4 // indirect
 	go.yaml.in/yaml/v2 v2.4.4 // indirect
